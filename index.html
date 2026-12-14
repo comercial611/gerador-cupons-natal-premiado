@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natal Premiado | Gerador de Cupons</title>
+<style>
+:root{--navy:#111c35;--navy2:#21365c;--gold:#f2bd55;--paper:#fff;--ink:#162039;--muted:#667085;--line:#d9dfe8}
+*{box-sizing:border-box}body{margin:0;background:#edf1f6;font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.top{background:linear-gradient(105deg,#101a30,#263e61);color:white;padding:24px max(20px,calc((100vw - 1150px)/2))}.top .eyebrow{color:#f2bd55;font-size:12px;font-weight:800;letter-spacing:2px}.top h1{font-size:26px;margin:8px 0 6px}.top p{font-size:14px;color:#d8e1ef;margin:0;line-height:1.55}
+main{max-width:1150px;margin:24px auto 70px;padding:0 18px;display:grid;grid-template-columns:360px 1fr;gap:20px;align-items:start}
+.panel{background:white;border:1px solid #dfe4ed;border-radius:16px;padding:20px;box-shadow:0 8px 25px #2134510a}.panel h2{margin:0 0 8px;font-size:20px}.panel .desc{margin:0 0 15px;color:#667085;font-size:13px;line-height:1.5}
+label{display:block;font-size:12px;font-weight:700;margin:12px 0 6px}.form input,.form select{width:100%;border:1px solid #ccd5e2;border-radius:8px;padding:11px 10px;font-size:14px;background:white;color:#162039;outline-color:#264e83}.columns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.help{font-size:11px;color:#6b7280;margin-top:5px;line-height:1.4}.note{background:#f4f7fc;padding:12px 13px;border-radius:10px;font-size:12px;color:#46566f;line-height:1.5;margin-top:16px}.summary{display:flex;justify-content:space-between;align-items:center;margin-top:16px;background:#12213e;color:white;border-radius:10px;padding:14px}.summary span{font-size:12px;color:#d7e3fa}.summary strong{font-size:30px;color:#f4c35c}.btn{border:0;background:#dfad42;color:#15213a;font-weight:800;font-size:14px;border-radius:10px;padding:12px 16px;cursor:pointer}.btn.secondary{background:#e8edf5}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}.empty{text-align:center;border:2px dashed #d9e0e9;padding:50px 15px;border-radius:12px;color:#667085;font-size:14px;line-height:1.6}
+.preview-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}.preview-title p{margin:4px 0 0;color:#667085;font-size:12px}.preview-title h2{margin:0}
+.coupon-sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.coupon-sheet + .coupon-sheet{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.sheet-label{grid-column:1/-1;margin:0;font-size:12px;font-weight:700;color:var(--muted)}
+.queue-count{font-size:12px;color:var(--muted)}
+.field span{min-width:0}
+.coupon{position:relative;overflow:hidden;background:white;border:1.5px dashed #96a1b4;border-radius:10px;min-height:235px;break-inside:avoid;page-break-inside:avoid}
+.coupon-head{background:linear-gradient(100deg,#11203b,#253e63);color:white;padding:12px 14px 11px;display:flex;justify-content:space-between;gap:9px;align-items:center}
+.coupon-brand{font-size:9px;letter-spacing:1px;line-height:1.3;font-weight:700;color:#e8eaf2}.coupon-brand b{color:#ffd579}.coupon-title{font-size:19px;font-weight:900;line-height:1.05;letter-spacing:.2px}.coupon-title small{font-size:10px;font-weight:700;display:block;color:#ffd579;letter-spacing:1.3px;margin-bottom:3px}.coupon-prize{font-size:10px;white-space:nowrap;color:#fcdd97;text-align:right;font-weight:800;line-height:1.4}
+.coupon-num{background:#fdf3dc;border-bottom:1px solid #e5d1a7;padding:8px 13px;display:flex;align-items:center;justify-content:space-between;gap:5px}.coupon-num span{font-size:10px;color:#715a2b;letter-spacing:.4px}.coupon-num strong{font-size:18px;letter-spacing:1px;color:#142d50;font-variant-numeric:tabular-nums}
+.coupon-body{padding:11px 13px 12px}.field{display:flex;gap:4px;font-size:10px;line-height:1.45;margin-bottom:5px;overflow-wrap:anywhere}.field b{color:#47536c;min-width:66px}.field span{font-weight:700;color:#162039}.fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 8px}.coupon-footer{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #e5e8ef;margin-top:6px;padding-top:7px;font-size:9px;color:#5d6778}.warning{font-size:10px;color:#697585;margin-top:12px;line-height:1.5}.status{color:#b42318;font-size:12px;margin-top:8px;min-height:16px}
+@media(max-width:900px){main{grid-template-columns:1fr}.top{padding:24px 20px}}@media(max-width:610px){.coupon-sheet{grid-template-columns:1fr}.columns{grid-template-columns:1fr 1fr}} 
+@page{size:A4 portrait;margin:10mm}
+@media print{body{background:white}.top,.form-panel,.preview-title,.warning,.screen-only{display:none!important}main{display:block;margin:0;padding:0;max-width:none}.panel{box-shadow:none;border:0;padding:0;border-radius:0}.coupon-sheet{grid-template-columns:repeat(2,minmax(0,1fr));gap:4.5mm}.coupon-sheet + .coupon-sheet{margin:0;padding:0;border:0;break-before:page;page-break-before:always}.coupon{height:63mm;min-height:unset;border:1px dashed #67768c;border-radius:0;break-inside:avoid;page-break-inside:avoid}.coupon-head{padding:10px 11px}.coupon-title{font-size:16px}.coupon-body{padding:8px 11px}.field{font-size:9.5px;margin-bottom:3px}.coupon-num{padding:7px 11px}.coupon-num strong{font-size:16px}.coupon-footer{padding-top:5px}.coupon-prize{font-size:9px}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="eyebrow">PONTO DA SUBLIMAÇÃO + ESPAÇO DA SUBLIMAÇÃO</div><h1>Gerador de cupons • Natal Premiado</h1><p>Preencha uma vez e gere quantos cupons a compra permitir: <b>1 cupom a cada R$ 300,00</b> em compras elegíveis. Adicione várias vendas à mesma impressão.</p></header>
+<main>
+<section class="panel form-panel"><h2>Dados da compra</h2><p class="desc">Preencha os dados de cada venda e adicione os cupons. Quando terminar, imprima todos juntos.</p>
+<form id="form" class="form">
+<label for="store">Loja responsável</label><select id="store" required><option value="Ponto da Sublimação">Ponto da Sublimação</option><option value="Espaço da Sublimação">Espaço da Sublimação</option></select>
+<label for="channel">Canal da venda</label><select id="channel"><option>Loja física</option><option>WhatsApp</option><option>Site</option></select>
+<label for="name">Nome completo do cliente *</label><input id="name" required maxlength="100" placeholder="Nome do cliente" autocomplete="off">
+<div class="columns"><div><label for="docType">Tipo de documento *</label><select id="docType"><option value="CPF">CPF</option><option value="CNPJ">CNPJ</option></select></div><div><label for="document">Número do CPF *</label><input id="document" required inputmode="numeric" maxlength="18" placeholder="000.000.000-00" autocomplete="off"></div></div>
+<label for="phone">WhatsApp</label><input id="phone" placeholder="(11) 99999-9999" autocomplete="off">
+<label for="order">Nº do pedido / nota fiscal *</label><input id="order" required maxlength="50" placeholder="Ex.: 45678" autocomplete="off">
+<div class="columns"><div><label for="value">Valor da compra (R$) *</label><input id="value" required inputmode="decimal" placeholder="Ex.: 950,00"></div><div><label for="date">Data da compra *</label><input type="date" id="date" required></div></div>
+<label for="seller">Vendedor / atendente</label><input id="seller" maxlength="45" placeholder="Nome do vendedor">
+<div class="summary"><div><b>Cupons desta compra</b><br><span>Parte inteira do valor ÷ R$ 300</span></div><strong id="total">0</strong></div>
+<div class="actions">
+  <button class="btn" type="submit">Adicionar cupons</button>
+  <button type="button" id="print" class="btn secondary" disabled>Imprimir / Salvar PDF</button>
+  <button type="button" id="clear" class="btn secondary" disabled>Limpar fila</button>
+</div>
+<div id="status" class="status" role="status"></div>
+<div class="note"><strong>Exemplos:</strong> R$ 300 = 1 cupom • R$ 600 = 2 • R$ 900 = 3 • R$ 1.250 = 4.<br><br>A fila fica aberta nesta aba e é apagada se você fechar ou recarregar a página. Confira o valor elegível, o pagamento e o número do pedido antes de adicionar os cupons.</div>
+</form></section>
+<section class="panel">
+<div class="preview-title">
+  <div><h2>Fila de impressão</h2><p>Até 8 cupons por folha A4, na ordem em que foram adicionados.</p></div>
+  <span id="previewCount" class="queue-count">0 cupons · 0 folhas A4</span>
+</div>
+<div id="empty" class="empty screen-only">Preencha os dados da primeira compra e clique em <b>Adicionar cupons</b>.</div>
+<div id="coupons"></div><p class="warning">⚠️ Modelo operacional sujeito ao regulamento autorizado. O cupom não garante participação sem validação. Não publique ou distribua antes da regularização da promoção. GTA 6 deve ser descrito conforme a premiação efetivamente disponível e aprovada.</p></section>
+</main>
+<script>
+const el=id=>document.getElementById(id);const escap=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+function parseMoney(v){let s=String(v).replace(/[^0-9,.]/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if((s.match(/\./g)||[]).length>1)s=s.replace(/\./g,'');return Number(s)}
+function count() {
+  const cents = Math.round(parseMoney(el('value').value) * 100);
+  return Number.isSafeInteger(cents) && cents >= 0 ? Math.floor(cents / 30000) : 0;
+}
+function updatePurchaseCount() {
+  el('total').textContent = count().toLocaleString('pt-BR');
+}
+el('value').addEventListener('input', () => {
+  updatePurchaseCount();
+  el('status').textContent = '';
+});
+function maskDocument(){const type=el('docType').value;let v=el('document').value.replace(/\D/g,'').slice(0,type==='CPF'?11:14);if(type==='CPF'){v=v.replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/-(\d{0,2})$/,'-$1').replace(/^(\d{3})\.(\d{3})\.(\d{3})(\d)/,'$1.$2.$3-$4')}else{v=v.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/^(\d{2})\.(\d{3})\.(\d{3})(\d)/,'$1.$2.$3/$4').replace(/^(\d{2})\.(\d{3})\.(\d{3})\/(\d{4})(\d)/,'$1.$2.$3/$4-$5')}el('document').value=v}
+el('docType').addEventListener('change',()=>{const type=el('docType').value;document.querySelector('label[for="document"]').textContent='Número do '+type+' *';el('document').placeholder=type==='CPF'?'000.000.000-00':'00.000.000/0000-00';el('document').value='';el('document').maxLength=type==='CPF'?14:18});el('document').addEventListener('input',maskDocument);
+el('date').value=new Date().toLocaleDateString('en-CA');
+function cell(label,val){return `<div class="field"><b>${label}</b><span>${escap(val||'—')}</span></div>`}
+function coupon(d){return `<article class="coupon"><div class="coupon-head"><div><div class="coupon-title"><small>SORTEIO DE FIM DE ANO</small>NATAL PREMIADO</div><div class="coupon-brand"><b>PONTO</b> + <b>ESPAÇO</b> DA SUBLIMAÇÃO</div></div><div class="coupon-prize">3 PRÊMIOS<br>PS5 + GTA 6</div></div><div class="coupon-num"><span>CUPOM DE PARTICIPAÇÃO</span><strong>23/12</strong></div><div class="coupon-body">${cell('Cliente:',d.name)}<div class="fields-grid">${cell(d.docType+':',d.document)}${cell('WhatsApp:',d.phone)}</div><div class="fields-grid">${cell('Pedido/NF:',d.order)}${cell('Compra:',d.date)}</div><div class="fields-grid">${cell('Valor:',d.value)}${cell('Canal:',d.channel)}</div>${cell('Loja:',d.store)}<div class="coupon-footer"><span>Atendente: ${escap(d.seller||'—')}</span><span>Sorteio: 23/12 • Instagram*</span></div></div></article>`}
+const couponsPerSheet = 8;
+const couponQueue = el('coupons');
+let queuedCoupons = 0;
+
+function quantityLabel(quantity, singular, plural) {
+  return `${quantity.toLocaleString('pt-BR')} ${quantity === 1 ? singular : plural}`;
+}
+
+function updateQueueSummary() {
+  const sheetCount = couponQueue.childElementCount;
+  const couponLabel = quantityLabel(queuedCoupons, 'cupom', 'cupons');
+  const sheetLabel = quantityLabel(sheetCount, 'folha', 'folhas');
+  el('previewCount').textContent = `${couponLabel} · ${sheetLabel} A4`;
+  const isEmpty = queuedCoupons === 0;
+  el('empty').hidden = !isEmpty;
+  el('print').disabled = isEmpty;
+  el('clear').disabled = isEmpty;
+}
+
+function addCoupons(purchase, quantity) {
+  const couponMarkup = coupon(purchase);
+  let remaining = quantity;
+  while (remaining > 0) {
+    const usedSlots = queuedCoupons % couponsPerSheet;
+    let sheet = couponQueue.lastElementChild;
+    if (usedSlots === 0) {
+      sheet = document.createElement('section');
+      sheet.className = 'coupon-sheet';
+      const heading = document.createElement('h3');
+      heading.className = 'sheet-label screen-only';
+      heading.textContent = `Folha ${couponQueue.childElementCount + 1}`;
+      sheet.append(heading);
+      couponQueue.append(sheet);
+    }
+    const couponsToAdd = Math.min(remaining, couponsPerSheet - usedSlots);
+    sheet.insertAdjacentHTML('beforeend', couponMarkup.repeat(couponsToAdd));
+    queuedCoupons += couponsToAdd;
+    remaining -= couponsToAdd;
+  }
+  updateQueueSummary();
+}
+
+el('form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const quantity = count();
+  if (quantity < 1) {
+    el('status').textContent = 'A compra deve ter pelo menos R$ 300,00 elegíveis.';
+    return;
+  }
+  const documentType = el('docType').value;
+  const documentNumber = el('document').value.trim();
+  if (documentNumber.replace(/\D/g, '').length !== (documentType === 'CPF' ? 11 : 14)) {
+    el('status').textContent = 'Informe um CPF ou CNPJ completo.';
+    return;
+  }
+  const name = el('name').value.trim();
+  const order = el('order').value.trim();
+  if (!name || !order) {
+    el('status').textContent = 'Informe o nome do cliente e o número do pedido ou da nota fiscal.';
+    return;
+  }
+  const purchase = {
+    docType: documentType,
+    document: documentNumber,
+    store: el('store').value,
+    channel: el('channel').value,
+    name,
+    phone: el('phone').value.trim(),
+    order,
+    value: parseMoney(el('value').value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
+    date: el('date').value.split('-').reverse().join('/'),
+    seller: el('seller').value.trim()
+  };
+  addCoupons(purchase, quantity);
+
+  for (const field of ['name', 'document', 'phone', 'order', 'value']) {
+    el(field).value = '';
+  }
+  updatePurchaseCount();
+  el('status').textContent = quantity === 1
+    ? '1 cupom adicionado à fila.'
+    : `${quantity.toLocaleString('pt-BR')} cupons adicionados à fila.`;
+  el('name').focus();
+});
+
+el('print').addEventListener('click', () => window.print());
+el('clear').addEventListener('click', () => {
+  if (!window.confirm('Limpar todos os cupons da fila de impressão?')) return;
+  couponQueue.replaceChildren();
+  queuedCoupons = 0;
+  updateQueueSummary();
+  el('status').textContent = 'Fila de impressão limpa.';
+});
+</script>
+</body></html>
